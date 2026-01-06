@@ -1,0 +1,259 @@
+/* General App Layout */
+.App {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #f0f4f8, #e0e7ff);
+  min-height: 100vh;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  color: #1e3a8a;
+  margin-bottom: 1.2rem;
+  text-align: center;
+}
+.app-subtitle {
+  font-size: 1rem;
+  color: #4b5563; /* gray-700 */
+  max-width: 850px;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+
+/* URL Form - Row Layout */
+.url-form {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+  max-width: 700px;
+  margin-bottom: 2rem;
+}
+
+.url-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  outline: none;
+  transition: 0.3s;
+}
+
+.url-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 5px rgba(59, 130, 246, 0.4);
+}
+
+.url-form button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.url-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+}
+
+.url-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Button Spinner */
+.button-spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: spin 1s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Summary Card */
+.summary-card {
+  max-width: 700px;
+  width: 100%;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  animation: fadeIn 0.5s ease-in-out;
+  margin-bottom: 2rem;
+}
+
+.summary-card h2 {
+  margin-top: 0;
+  color: #1e3a8a;
+  margin-bottom: 1rem;
+}
+
+.summary-card p {
+  line-height: 1.6;
+  color: #374151;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+/* Copy button */
+.copy-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #10b981;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.copy-btn:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+/* Copied state */
+.copy-btn.copied {
+  background: #2563eb;
+  animation: pop 0.3s ease;
+}
+
+/* Pop animation */
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
+/* Sidebar */
+.summary-sidebar {
+  position: fixed;
+  top: 0;
+  right: -350px; /* hidden by default */
+  width: 300px;
+  padding: 1rem;
+  background-color: #f3f4f6;
+  box-shadow: -2px 0 8px rgba(0,0,0,0.2);
+  transition: right 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.summary-sidebar.open {
+  right: 0;
+}
+
+/* Close button at top */
+.summary-sidebar .close-btn {
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #ef4444;
+  align-self: flex-end;
+  margin-bottom: 1rem;
+  transition: 0.2s;
+}
+
+.summary-sidebar .close-btn:hover {
+  color: #b91c1c;
+}
+
+.summary-sidebar h3 {
+  color: #1e3a8a;
+  margin-bottom: 0.75rem;
+}
+
+/* Container for URLs */
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Each URL */
+.sidebar-url {
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  background-color: #e0f2fe;
+  color: #1e3a8a;
+  font-size: 0.9rem;
+  word-break: break-all; /* ensure long URLs wrap */
+  transition: 0.2s;
+}
+
+.sidebar-url:hover {
+  background-color: #bae6fd;
+}
+
+/* History button */
+.history-toggle-btn {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+.history-toggle-btn:hover {
+  background-color: #1e40af;
+}
+
+/* Ensure sidebar height auto adjusts to content (no scroll) */
+.summary-sidebar .sidebar-links {
+  max-height: calc(100vh - 100px); /* adjust as needed */
+  overflow-y: hidden; /* hide scroll */
+}
+
+
+/* Responsive */
+@media (max-width: 640px) {
+  .url-form {
+    flex-direction: column;
+  }
+  .url-form input {
+    width: 100%;
+  }
+  .summary-card {
+    padding: 1rem;
+  }
+}
